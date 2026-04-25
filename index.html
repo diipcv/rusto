@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>РУССКИЙ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0d;color:#f0f0f0;font-family:Georgia,serif;min-height:100vh}
+button{font-family:Georgia,serif;cursor:pointer}
+#app{max-width:480px;margin:0 auto;padding:0 16px 40px}
+.hdr{text-align:center;padding:28px 0 16px;border-bottom:1px solid #222}
+.flag{font-size:32px;margin-bottom:4px}
+.title{font-size:30px;font-weight:900;color:#e63946;letter-spacing:6px}
+.sub1{color:#aaa;font-size:12px;margin-top:4px}
+.sub2{color:#555;font-size:11px}
+.lbl{font-size:10px;color:#666;letter-spacing:2px;text-transform:uppercase}
+.sec{margin-top:18px}
+.deck-row{display:flex;gap:8px;margin-top:8px}
+.dk{flex:1;padding:10px 4px;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#aaa;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.dk.on{border-color:#e63946;color:#e63946;background:#1a0a0a}
+.dk .ico{font-size:19px}
+.cat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cb{padding:5px 10px;border-radius:4px;border:1px solid #333;background:#1a1a1a;color:#aaa;font-size:12px}
+.cb.on{border-color:#e63946;color:#e63946;background:#1a0a0a}
+.tog{padding:4px 12px;border-radius:20px;border:none;color:#fff;font-size:11px;font-weight:bold}
+.tog.on{background:#e63946}.tog.off{background:#333}
+.tog-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.range-wrap{display:flex;align-items:flex-end;gap:8px;margin-top:6px}
+.rbox{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rbox span{font-size:10px;color:#555}
+.ri{width:52px;padding:5px 6px;background:#1a1a1a;border:1px solid #333;border-radius:6px;color:#f0f0f0;font-size:15px;text-align:center;outline:none}
+.rcount{font-size:12px;color:#666;padding-bottom:6px}
+.slider{width:100%;accent-color:#e63946;margin:6px 0}
+.slider-row{display:flex;align-items:center;gap:10px}
+.slider-row span{font-size:11px;color:#555}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.panel{padding:14px;border-radius:8px;border:1px solid #333;background:#111}
+.ptitle{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;font-weight:bold}
+.ptitle .ico{font-size:19px}
+.dir-row{display:flex;gap:6px}
+.db{flex:1;padding:8px 0;border-radius:6px;border:none;color:#fff;font-size:12px;font-weight:bold}
+.list-btn{grid-column:1/-1;padding:14px;border-radius:8px;border:1px solid #333;background:#111;color:#f0f0f0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:bold;width:100%}
+.pbar{height:3px;background:#222;border-radius:2px;margin-top:8px;overflow:hidden}
+.pfill{height:100%;background:#e63946;border-radius:2px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px}
+.back{background:none;border:none;color:#e63946;font-size:14px;padding:0}
+.cnt{font-size:12px;color:#666}
+.tag{padding:3px 8px;border-radius:3px;font-size:11px;color:#fff;font-weight:bold;background:#e63946}
+.stag{font-size:13px;color:#2d6a4f;font-weight:bold}
+.card{background:#161616;border:2px solid #2a2a2a;border-radius:12px;min-height:200px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:14px;padding:22px;text-align:center;user-select:none;-webkit-user-select:none}
+.card.fl{border-color:#e63946;background:#140a0a}
+.cnum{color:#444;font-size:12px;margin-bottom:8px}
+.cru{font-size:18px;line-height:1.5;margin-bottom:8px}
+.cja{font-size:20px;color:#e63946;font-weight:bold;line-height:1.4;margin-bottom:8px}
+.cread{font-size:11px;color:#888;font-style:italic;margin-top:4px}
+.chint{color:#444;font-size:11px;margin-top:12px}
+.cru-sm{font-size:13px;color:#888}
+.spk{background:none;border:1px solid #333;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#e63946;margin-top:12px;padding:0;line-height:1}
+.btn-row{display:flex;gap:10px;margin-top:14px}
+.br{flex:1;padding:12px 0;border:none;border-radius:8px;color:#fff;font-size:14px;font-weight:bold}
+.bRed{background:#c1121f}.bGrn{background:#2d6a4f}
+.bSkip{display:block;width:100%;margin-top:10px;padding:9px 0;background:none;border:1px solid #333;border-radius:8px;color:#555;font-size:13px}
+.qcard{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:22px;margin-top:12px;text-align:center}
+.qlbl{color:#666;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.qq{font-size:16px;line-height:1.6}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ch{padding:13px 10px;border-radius:8px;border:1px solid #2a2a2a;color:#f0f0f0;font-size:12px;line-height:1.4;background:#1e1e1e}
+.ch.ok{background:#2d6a4f}.ch.ng{background:#c1121f}
+.res{text-align:center;padding-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.remo{font-size:52px}.rtitle{font-size:24px;color:#e63946}
+.rscore{font-size:56px;font-weight:900}.rpct{font-size:16px;color:#e63946}
+.rvbox{width:100%;background:#111;border-radius:8px;padding:14px;max-height:200px;overflow-y:auto;text-align:left}
+.rvtitle{color:#e63946;font-size:12px;margin-bottom:8px;font-weight:bold}
+.rvi{border-bottom:1px solid #222;padding-bottom:7px;margin-bottom:7px}
+.rvi p{margin:1px 0;font-size:13px}
+.rvi p:last-child{color:#888;font-size:12px}
+.wbtn{padding:12px 32px;border:none;border-radius:8px;color:#fff;font-size:14px;font-weight:bold;margin-top:8px}
+.llist{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.li{background:#111;border:1px solid #222;border-radius:8px;padding:12px}
+.lih{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.licat{font-size:10px;color:#888}
+.liid{font-size:11px;color:#666}
+.liru{font-size:14px;margin:4px 0 2px}
+.lija{font-size:13px;color:#e63946;margin:0}
+.liread{font-size:11px;color:#888;font-style:italic;margin:2px 0}
+.prog-sec{margin-top:20px}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px;color:#aaa">読み込み中...</p></div>
+<script>
+var phrases=[
+{id:1,ru:"Дайте мне ваш адрес.",read:"ダイチェ ムニェ ヴァシュ アドリェス",ja:"住所を教えてください",cat:"日常会話"},
+{id:2,ru:"Где я могу получить багаж?",read:"グジェー ヤ マグー パルチーチ バガーシュ",ja:"荷物はどこで受け取れますか？",cat:"旅行・移動"},
+{id:3,ru:"Берегитесь простуды.",read:"ビリギーチェシ プラストゥーディ",ja:"風邪に気をつけて",cat:"体・健康"},
+{id:4,ru:"Это законно?",read:"エータ ザコーナ",ja:"これは合法ですか？",cat:"日常会話"},
+{id:5,ru:"Смотри, тот магазин открыт ночью.",read:"スマトリー トット マガジーン アトクリート ノーチュ",ja:"あの店は夜も開いているよ",cat:"日常会話"},
+{id:6,ru:"Скажите, пожалуйста, где ближайшая станция метро?",read:"スカジーチェ パジャールスタ グジェー ブリジャーイシャヤ スタンツィヤ ミトロー",ja:"最寄りの地下鉄の駅はどこですか？",cat:"旅行・移動"},
+{id:7,ru:"Что у вас болит?",read:"シトー ウ ヴァス バリート",ja:"どこが痛いですか？",cat:"体・健康"},
+{id:8,ru:"Будь здоров.",read:"ブーチ ズダロフ",ja:"お大事に／元気でね",cat:"体・健康"},
+{id:9,ru:"Мне не везёт.",read:"ムニェー ニェ ヴィジョット",ja:"ついていない",cat:"感情・状況"},
+{id:10,ru:"Почему так происходит?",read:"パチェムー タク プライスホーヂト",ja:"なぜこうなるの？",cat:"感情・状況"},
+{id:11,ru:"Вы идёте вниз?",read:"ヴィ イジョーチェ ヴニース",ja:"下に行きますか？（エレベーターで）",cat:"旅行・移動"},
+{id:12,ru:"Вы хорошо выглядите.",read:"ヴィ ハラショー ヴィグリャヂチェ",ja:"お元気そうですね",cat:"日常会話"},
+{id:13,ru:"Приходите ко мне в гости.",read:"プリハジーチェ カ ムニェー フ ゴースチ",ja:"遊びに来てください",cat:"日常会話"},
+{id:14,ru:"Договорились.",read:"ダガヴァリーリシ",ja:"了解、決まりです",cat:"日常会話"},
+{id:15,ru:"Я не забуду вас.",read:"ヤー ニェ ザブードゥ ヴァス",ja:"あなたのことは忘れません",cat:"感情・状況"},
+{id:16,ru:"Как это использовать?",read:"カク エータ イスポーリザヴァチ",ja:"これはどう使うのですか？",cat:"日常会話"},
+{id:17,ru:"Всё из-за вас.",read:"フショー イズ ザ ヴァス",ja:"全部あなたのせいです",cat:"感情・状況"},
+{id:18,ru:"Всё хорошо, что хорошо кончается.",read:"フショー ハラショー シトー ハラショー コンチャエッツァ",ja:"終わりよければすべてよし",cat:"ことわざ"},
+{id:19,ru:"Какая у вас группа крови?",read:"カカーヤ ウ ヴァス グルッパ クローヴィ",ja:"血液型は何ですか？",cat:"体・健康"},
+{id:20,ru:"Я не хочу говорить о личном.",read:"ヤー ニェ ハチュー ガヴァリーチ オ リーチナム",ja:"プライベートなことは話したくない",cat:"感情・状況"},
+{id:21,ru:"На лице написано.",read:"ナ リツェー ナピーサナ",ja:"顔に書いてある（バレバレです）",cat:"感情・状況"},
+{id:22,ru:"Говорите медленнее.",read:"ガヴァリーチェ メードリニェ",ja:"もっとゆっくり話してください",cat:"日常会話"},
+{id:23,ru:"Принесите, пожалуйста, меню.",read:"プリニスィーチェ パジャールスタ ミニュー",ja:"メニューを持ってきてください",cat:"日常会話"},
+{id:24,ru:"Выше головы не прыгнешь.",read:"ヴィシェ ガラヴィー ニェ プリグニシ",ja:"身の丈以上はできない",cat:"ことわざ"},
+{id:25,ru:"Давайте разделим десерт.",read:"ダヴァーイチェ ラズジェーリム ジェセールト",ja:"デザートをシェアしましょう",cat:"日常会話"},
+{id:26,ru:"У меня к вам небольшая просьба.",read:"ウ ミニャー ク ヴァム ニボーリシャヤ プロースバ",ja:"ちょっとお願いがあります",cat:"日常会話"},
+{id:27,ru:"Когда построили эту железную дорогу?",read:"カグダー パストローイリ エートゥ ジェレーズヌユ ダローグ",ja:"この鉄道はいつ建設されましたか？",cat:"旅行・移動"},
+{id:28,ru:"Друзья познаются в беде.",read:"ドルジャー パズナーユッツァ フ ビジェー",ja:"困ったときの友が真の友",cat:"ことわざ"},
+{id:29,ru:"Во сколько вы вчера легли?",read:"ヴァ スコーリカ ヴィ フチラー リグリー",ja:"昨夜は何時に寝ましたか？",cat:"日常会話"},
+{id:30,ru:"Всё готово!",read:"フショー ガトーヴァ",ja:"準備完了！",cat:"日常会話"},
+{id:31,ru:"Остатки сладки.",read:"アスタートキ スラートキ",ja:"残り物には福がある",cat:"ことわざ"},
+{id:32,ru:"Извините, я отнял у вас много времени.",read:"イズヴィニーチェ ヤー アトニャール ウ ヴァス ムノーガ ヴリェーミニ",ja:"お時間を取らせてすみません",cat:"日常会話"},
+{id:33,ru:"На ошибках учатся.",read:"ナ アシープカフ ウーチャッツァ",ja:"失敗から学ぶ",cat:"ことわざ"},
+{id:34,ru:"Об этом спроси у Саши.",read:"アブ エータム スプラスィー ウ サーシ",ja:"それはサーシャに聞いて",cat:"日常会話"},
+{id:35,ru:"В жизни всё бывает.",read:"フ ジズニ フショー ビヴァエット",ja:"人生、何でもある",cat:"ことわざ"},
+{id:36,ru:"Нет худа без добра.",read:"ニェット フーダ ビズ ダブラー",ja:"禍福はあざなえる縄のごとし",cat:"ことわざ"},
+{id:37,ru:"Говорят, что я похож на дедушку.",read:"ガヴァリャット シトー ヤー パホーシュ ナ ジェードゥシュク",ja:"祖父に似ていると言われます",cat:"日常会話"},
+{id:38,ru:"Сходи, пожалуйста, за хлебом.",read:"スハジー パジャールスタ ザ フリェーバム",ja:"パンを買ってきてください",cat:"日常会話"},
+{id:39,ru:"Почему вы молчите?",read:"パチェムー ヴィ モールチチェ",ja:"なぜ黙っているのですか？",cat:"日常会話"},
+{id:40,ru:"Сколько человек в вашей семье?",read:"スコーリカ チロヴィェーク フ ヴァーシェイ シミェー",ja:"ご家族は何人ですか？",cat:"日常会話"},
+{id:41,ru:"Вы не туда попали.",read:"ヴィ ニェ トゥダー パパーリ",ja:"番号をお間違えです",cat:"日常会話"},
+{id:42,ru:"Попытка не пытка.",read:"パピートカ ニェ ピートカ",ja:"やってみるだけ損はない",cat:"ことわざ"},
+{id:43,ru:"У меня всё в порядке.",read:"ウ ミニャー フショー フ パリャードキェ",ja:"私は大丈夫です",cat:"感情・状況"},
+{id:44,ru:"Волков бояться — в лес не ходить.",read:"ヴォルコフ バヤッツァ フ リェス ニェ ハジーチ",ja:"虎穴に入らずんば虎子を得ず",cat:"ことわざ"},
+{id:45,ru:"Дождь идёт, возьми зонт.",read:"ドーシチ イジョット ヴァズミー ゾーント",ja:"雨が降っているよ、傘を持って",cat:"日常会話"},
+{id:46,ru:"С ним трудно найти общий язык.",read:"ス ニム トルードナ ナイチー オーブシィ ヤジーク",ja:"彼とは話が合わない",cat:"感情・状況"},
+{id:47,ru:"Где это продаётся?",read:"グジェー エータ プラダジョッツァ",ja:"それはどこで売っていますか？",cat:"旅行・移動"},
+{id:48,ru:"Какой размер вам нужен?",read:"カコーイ ラズミェール ヴァム ヌージェン",ja:"サイズは何が必要ですか？",cat:"旅行・移動"},
+{id:49,ru:"Где вы пропадали?",read:"グジェー ヴィ プラパダーリ",ja:"どこへ行っていたのですか？",cat:"日常会話"},
+{id:50,ru:"Кто вы по профессии?",read:"クトー ヴィ パ プラフィェーシィ",ja:"ご職業は何ですか？",cat:"日常会話"},
+{id:51,ru:"Кто понял, поднимите руку.",read:"クトー ポーニャル パドニミーチェ ルーク",ja:"わかった人は手を挙げてください",cat:"日常会話"},
+{id:52,ru:"Счастливого пути!",read:"シャスリーヴァヴァ プチー",ja:"良い旅を！",cat:"旅行・移動"},
+{id:53,ru:"Повторите, пожалуйста, ещё раз.",read:"パフタリーチェ パジャールスタ イショー ラース",ja:"もう一度繰り返してください",cat:"日常会話"},
+{id:54,ru:"С кем я говорю?",read:"ス キェーム ヤー ガヴァリュー",ja:"どちら様ですか？（電話で）",cat:"日常会話"},
+{id:55,ru:"Вы свободны сегодня вечером?",read:"ヴィ スヴァボードニ スィヴォードニャ ヴィェーチェラム",ja:"今夜は空いていますか？",cat:"日常会話"},
+{id:56,ru:"Я был на седьмом небе.",read:"ヤー ビル ナ スィドモム ニェービェ",ja:"天にも昇る気持ちでした",cat:"感情・状況"},
+{id:57,ru:"Мы думали так же.",read:"ミー ドゥーマリ タク ジェ",ja:"私たちも同じように思っていました",cat:"日常会話"},
+{id:58,ru:"Где карта метро?",read:"グジェー カールタ ミトロー",ja:"地下鉄の路線図はどこですか？",cat:"旅行・移動"},
+{id:59,ru:"Совершенно верно.",read:"サヴィルシェンナ ヴィェールナ",ja:"まったくその通りです",cat:"日常会話"},
+{id:60,ru:"Я видел его лицо отчётливо со своего места.",read:"ヤー ヴィジェル イヴォー リツォー アチョトリヴァ サ スヴァイヴォー ミェースタ",ja:"自分の席から彼の顔がはっきり見えました",cat:"日常会話"},
+{id:61,ru:"С какой целью вы приехали?",read:"ス カコーイ ツェーリュ ヴィ プリイェーハリ",ja:"何の目的で来ましたか？",cat:"旅行・移動"},
+{id:62,ru:"Старость — не радость.",read:"スターラスチ ニェ ラーダスチ",ja:"老いは喜びではない",cat:"ことわざ"},
+{id:63,ru:"Этот столик свободен?",read:"エータト ストーリク スヴァボーデン",ja:"このテーブルは空いていますか？",cat:"旅行・移動"},
+{id:64,ru:"Хорошо, что зима была тёплая.",read:"ハラショー シトー ズィマー ビラー チョープラヤ",ja:"冬が暖かくて良かった",cat:"日常会話"},
+{id:65,ru:"Ему всё быстро надоедает.",read:"イムー フショー ビーストラ ナダイダジョット",ja:"彼はすぐ何でも飽きる",cat:"感情・状況"},
+{id:66,ru:"Сколько с меня?",read:"スコーリカ ス ミニャー",ja:"いくらですか？（お会計）",cat:"旅行・移動"},
+{id:67,ru:"Давайте возьмём такси.",read:"ダヴァーイチェ ヴァズミョム タクシー",ja:"タクシーにしましょう",cat:"旅行・移動"},
+{id:68,ru:"Сколько листов бумаги вы хотите?",read:"スコーリカ リストフ ブマーギ ヴィ ハチーチェ",ja:"紙は何枚必要ですか？",cat:"日常会話"},
+{id:69,ru:"Я помню время, но забыл число.",read:"ヤー ポームニュ ヴリェーミャ ノー ザビール チスロー",ja:"時間は覚えているが、日付を忘れた",cat:"日常会話"},
+{id:70,ru:"Тише едешь, дальше будешь.",read:"チーシェ イェーデシ ダーリシェ ブーデシ",ja:"急がば回れ",cat:"ことわざ"},
+{id:71,ru:"Что будет, то и будет.",read:"シトー ブーデット トー イ ブーデット",ja:"なるようになる",cat:"ことわざ"},
+{id:72,ru:"Я сейчас приду.",read:"ヤー スィチャース プリドゥー",ja:"すぐ行きます",cat:"日常会話"},
+{id:73,ru:"Как я ни стараюсь, всё не успеваю.",read:"カク ヤー ニ スタラーユシ フショー ニェ ウスピヴァーユ",ja:"どんなに頑張っても間に合わない",cat:"感情・状況"},
+{id:74,ru:"Можно включить музыку, пока вы работаете.",read:"モージュナ フクリュチーチ ムーズィク パカー ヴィ ラボータイチェ",ja:"仕事中に音楽をかけてもいいですか？",cat:"日常会話"},
+{id:75,ru:"Язык мой — враг мой.",read:"ヤジーク モイ ヴラーク モイ",ja:"口は禍の元",cat:"ことわざ"},
+{id:76,ru:"Вкусно, но чего-то не хватает.",read:"フクースナ ノー チヴォータ ニェ フヴァタエット",ja:"おいしいけど、何かが足りない",cat:"日常会話"},
+{id:77,ru:"Есть две вещи, на которые нельзя жалеть деньги: кровать и обувь.",read:"イェースチ ドヴィェー ヴィェーシィ ナ カトーリエ ニリズャー ジャリェーチ ジェーニギ クラヴァーチ イ オーブフ",ja:"お金を惜しんではいけないものが二つある：ベッドと靴",cat:"ことわざ"}
+];
+var greetings=[
+{id:"g1",ru:"Здравствуйте!",read:"ズドラーストヴィチェ",ja:"こんにちは（丁寧）"},
+{id:"g2",ru:"Привет!",read:"プリヴィェット",ja:"やあ／こんにちは（カジュアル）"},
+{id:"g3",ru:"Доброе утро!",read:"ドーブラエ ウートラ",ja:"おはようございます"},
+{id:"g4",ru:"Добрый день!",read:"ドーブリイ ジェーニ",ja:"こんにちは"},
+{id:"g5",ru:"Добрый вечер!",read:"ドーブリイ ヴィェーチェル",ja:"こんばんは"},
+{id:"g6",ru:"До свидания.",read:"ダスヴィダーニャ",ja:"さようなら／失礼します"},
+{id:"g7",ru:"Пока.",read:"パカー",ja:"バイバイ／じゃあね"},
+{id:"g8",ru:"До встречи.",read:"ダ フストリェーチ",ja:"また会いましょう／またね"},
+{id:"g9",ru:"Спасибо.",read:"スパシーバ",ja:"ありがとう／ありがとうございます"},
+{id:"g10",ru:"Пожалуйста!",read:"パジャールスタ",ja:"どういたしまして／お願いします"},
+{id:"g11",ru:"Извините.",read:"イズヴィニーチェ",ja:"すみません／ごめんなさい"},
+{id:"g12",ru:"Ничего.",read:"ニチヴォー",ja:"いいえ、大丈夫です／気にしないで"},
+{id:"g13",ru:"Можно…?",read:"モージュナ",ja:"…してもいいですか？"},
+{id:"g14",ru:"Вы не знаете…?",read:"ヴィ ニェ ズナーイチェ",ja:"…をご存じありませんか？"},
+{id:"g15",ru:"Я не знаю.",read:"ヤー ニェ ズナーユ",ja:"知りません"},
+{id:"g16",ru:"Скажите, пожалуйста, …",read:"スカジーチェ パジャールスタ",ja:"すみません、…を教えてください"},
+{id:"g17",ru:"Повторите, пожалуйста, …",read:"パフタリーチェ パジャールスタ",ja:"すみません、もう一度言ってください"},
+{id:"g18",ru:"Передайте, пожалуйста, …",read:"ピリダイチェ パジャールスタ",ja:"すみません、…を渡してください"},
+{id:"g19",ru:"Дайте, пожалуйста, …",read:"ダイチェ パジャールスタ",ja:"すみません、…をください"},
+{id:"g20",ru:"Покажите, пожалуйста, …",read:"パカジーチェ パジャールスタ",ja:"すみません、…を見せてください"}
+];
+var vocab=[
+{id:"v1",ru:"январь",read:"ヤンヴァーリ",ja:"1月",cat:"月"},{id:"v2",ru:"февраль",read:"フィヴラーリ",ja:"2月",cat:"月"},
+{id:"v3",ru:"март",read:"マールト",ja:"3月",cat:"月"},{id:"v4",ru:"апрель",read:"アプリェーリ",ja:"4月",cat:"月"},
+{id:"v5",ru:"май",read:"マイ",ja:"5月",cat:"月"},{id:"v6",ru:"июнь",read:"イユーニ",ja:"6月",cat:"月"},
+{id:"v7",ru:"июль",read:"イユーリ",ja:"7月",cat:"月"},{id:"v8",ru:"август",read:"アーフグスト",ja:"8月",cat:"月"},
+{id:"v9",ru:"сентябрь",read:"スィンチャーブリ",ja:"9月",cat:"月"},{id:"v10",ru:"октябрь",read:"アクチャーブリ",ja:"10月",cat:"月"},
+{id:"v11",ru:"ноябрь",read:"ナヤーブリ",ja:"11月",cat:"月"},{id:"v12",ru:"декабрь",read:"ジカーブリ",ja:"12月",cat:"月"},
+{id:"v13",ru:"число",read:"チスロー",ja:"日付",cat:"曜日"},{id:"v14",ru:"день",read:"ジェーニ",ja:"日・日中",cat:"曜日"},
+{id:"v15",ru:"дни недели",read:"ドニ ニジェーリ",ja:"曜日",cat:"曜日"},{id:"v16",ru:"неделя",read:"ニジェーリャ",ja:"週",cat:"曜日"},
+{id:"v17",ru:"понедельник",read:"パニジェーリニク",ja:"月曜日",cat:"曜日"},{id:"v18",ru:"вторник",read:"フトールニク",ja:"火曜日",cat:"曜日"},
+{id:"v19",ru:"среда",read:"スリダー",ja:"水曜日",cat:"曜日"},{id:"v20",ru:"четверг",read:"チトヴィェールク",ja:"木曜日",cat:"曜日"},
+{id:"v21",ru:"пятница",read:"ピャートニツァ",ja:"金曜日",cat:"曜日"},{id:"v22",ru:"суббота",read:"スボータ",ja:"土曜日",cat:"曜日"},
+{id:"v23",ru:"воскресенье",read:"ヴァスクリスィェーニェ",ja:"日曜日",cat:"曜日"},{id:"v24",ru:"Когда?",read:"カグダー",ja:"いつ？",cat:"曜日"},
+{id:"v25",ru:"в понедельник",read:"フ パニジェーリニク",ja:"月曜日に",cat:"曜日"},{id:"v26",ru:"во вторник",read:"ヴァ フトールニク",ja:"火曜日に",cat:"曜日"},
+{id:"v27",ru:"в среду",read:"フ スリェードゥ",ja:"水曜日に",cat:"曜日"},{id:"v28",ru:"в четверг",read:"フ チトヴィェールク",ja:"木曜日に",cat:"曜日"},
+{id:"v29",ru:"в пятницу",read:"フ ピャートニツ",ja:"金曜日に",cat:"曜日"},{id:"v30",ru:"в субботу",read:"フ スボートゥ",ja:"土曜日に",cat:"曜日"},
+{id:"v31",ru:"в воскресенье",read:"フ ヴァスクリスィェーニェ",ja:"日曜日に",cat:"曜日"},
+{id:"v32",ru:"люди",read:"リューヂ",ja:"人々",cat:"人・家族"},{id:"v33",ru:"парень",read:"パーリニ",ja:"男の子／若い男性",cat:"人・家族"},
+{id:"v34",ru:"девушка",read:"ジェーヴシュカ",ja:"女の子／若い女性",cat:"人・家族"},{id:"v35",ru:"мужчина",read:"ムシチーナ",ja:"男性",cat:"人・家族"},
+{id:"v36",ru:"человек",read:"チロヴィェーク",ja:"人",cat:"人・家族"},{id:"v37",ru:"женщина",read:"ジェーンシナ",ja:"女性",cat:"人・家族"},
+{id:"v38",ru:"мальчик",read:"マーリチク",ja:"男の子",cat:"人・家族"},{id:"v39",ru:"девочка",read:"ジェーヴァチカ",ja:"女の子",cat:"人・家族"},
+{id:"v40",ru:"семья",read:"スィミャー",ja:"家族",cat:"人・家族"},{id:"v41",ru:"брат",read:"ブラート",ja:"兄／弟",cat:"人・家族"},
+{id:"v42",ru:"дети",read:"ジェーチ",ja:"子どもたち",cat:"人・家族"},{id:"v43",ru:"дочь",read:"ドーチ",ja:"娘",cat:"人・家族"},
+{id:"v44",ru:"отец",read:"アチェーツ",ja:"父",cat:"人・家族"},{id:"v45",ru:"внучка",read:"ヴヌーチカ",ja:"孫娘",cat:"人・家族"},
+{id:"v46",ru:"дедушка",read:"ジェードゥシュカ",ja:"祖父",cat:"人・家族"},{id:"v47",ru:"бабушка",read:"バーブシュカ",ja:"祖母",cat:"人・家族"},
+{id:"v48",ru:"внук",read:"ヴヌーク",ja:"孫息子",cat:"人・家族"},{id:"v49",ru:"муж",read:"ムーシュ",ja:"夫",cat:"人・家族"},
+{id:"v50",ru:"мать",read:"マーチ",ja:"母",cat:"人・家族"},{id:"v51",ru:"родители",read:"ラジーチェリ",ja:"両親",cat:"人・家族"},
+{id:"v52",ru:"сестра",read:"スィストラー",ja:"姉／妹",cat:"人・家族"},{id:"v53",ru:"сын",read:"スィーン",ja:"息子",cat:"人・家族"},
+{id:"v54",ru:"жена",read:"ジナー",ja:"妻",cat:"人・家族"}
+];
+var numbers=[
+{id:"n1",ru:"один",read:"アジーン",ja:"1",cat:"1〜20"},{id:"n2",ru:"два",read:"ドヴァー",ja:"2",cat:"1〜20"},
+{id:"n3",ru:"три",read:"トリー",ja:"3",cat:"1〜20"},{id:"n4",ru:"четыре",read:"チトィーリェ",ja:"4",cat:"1〜20"},
+{id:"n5",ru:"пять",read:"ピャーチ",ja:"5",cat:"1〜20"},{id:"n6",ru:"шесть",read:"シェースチ",ja:"6",cat:"1〜20"},
+{id:"n7",ru:"семь",read:"スィェーミ",ja:"7",cat:"1〜20"},{id:"n8",ru:"восемь",read:"ヴォースィェミ",ja:"8",cat:"1〜20"},
+{id:"n9",ru:"девять",read:"ジェーヴィチ",ja:"9",cat:"1〜20"},{id:"n10",ru:"десять",read:"ジェースィチ",ja:"10",cat:"1〜20"},
+{id:"n11",ru:"одиннадцать",read:"アジーナッツァチ",ja:"11",cat:"1〜20"},{id:"n12",ru:"двенадцать",read:"ドヴィナッツァチ",ja:"12",cat:"1〜20"},
+{id:"n13",ru:"тринадцать",read:"トリナッツァチ",ja:"13",cat:"1〜20"},{id:"n14",ru:"четырнадцать",read:"チトィルナッツァチ",ja:"14",cat:"1〜20"},
+{id:"n15",ru:"пятнадцать",read:"ピトナッツァチ",ja:"15",cat:"1〜20"},{id:"n16",ru:"шестнадцать",read:"シスナッツァチ",ja:"16",cat:"1〜20"},
+{id:"n17",ru:"семнадцать",read:"スィムナッツァチ",ja:"17",cat:"1〜20"},{id:"n18",ru:"восемнадцать",read:"ヴァスィムナッツァチ",ja:"18",cat:"1〜20"},
+{id:"n19",ru:"девятнадцать",read:"ジヴィトナッツァチ",ja:"19",cat:"1〜20"},{id:"n20",ru:"двадцать",read:"ドヴァッツァチ",ja:"20",cat:"1〜20"},
+{id:"n30",ru:"тридцать",read:"トリッツァチ",ja:"30",cat:"十の位"},{id:"n40",ru:"сорок",read:"ソーラク",ja:"40",cat:"十の位"},
+{id:"n50",ru:"пятьдесят",read:"ピジスャート",ja:"50",cat:"十の位"},{id:"n60",ru:"шестьдесят",read:"シスジスャート",ja:"60",cat:"十の位"},
+{id:"n70",ru:"семьдесят",read:"スィェムジスャート",ja:"70",cat:"十の位"},{id:"n80",ru:"восемьдесят",read:"ヴォースィミジスャート",ja:"80",cat:"十の位"},
+{id:"n90",ru:"девяносто",read:"ジヴィノーサタ",ja:"90",cat:"十の位"},{id:"n100",ru:"сто",read:"ストー",ja:"100",cat:"十の位"},
+{id:"n21",ru:"двадцать один",read:"ドヴァッツァチ アジーン",ja:"21",cat:"組み合わせ例"},
+{id:"n32",ru:"тридцать два",read:"トリッツァチ ドヴァー",ja:"32",cat:"組み合わせ例"},
+{id:"n45",ru:"сорок пять",read:"ソーラク ピャーチ",ja:"45",cat:"組み合わせ例"},
+{id:"n56",ru:"пятьдесят шесть",read:"ピジスャート シェースチ",ja:"56",cat:"組み合わせ例"},
+{id:"n67",ru:"шестьдесят семь",read:"シスジスャート スィェーミ",ja:"67",cat:"組み合わせ例"},
+{id:"n78",ru:"семьдесят восемь",read:"スィェムジスャート ヴォースィェミ",ja:"78",cat:"組み合わせ例"},
+{id:"n99",ru:"девяносто девять",read:"ジヴィノーサタ ジェーヴィチ",ja:"99",cat:"組み合わせ例"}
+];
+
+var CATS77=[“すべて”,“日常会話”,“旅行・移動”,“体・健康”,“感情・状況”,“ことわざ”];
+var CATSVOCAB=[“すべて”,“月”,“曜日”,“人・家族”];
+var CATSNUMS=[“すべて”,“1〜20”,“十の位”,“組み合わせ例”];
+var DECKS=[{key:“phrases”,label:“77文”,icon:“📖”},{key:“greetings”,label:“日常挨拶”,icon:“👋”},{key:“vocab”,label:“月・曜日・人”,icon:“📅”},{key:“numbers”,label:“1〜100”,icon:“🔢”}];
+var PRESETS=[{label:“1〜35”,from:1,to:35},{label:“36〜77”,from:36,to:77},{label:“1〜77”,from:1,to:77}];
+var TOTAL=phrases.length+greetings.length+vocab.length+numbers.length;
+
+var S={mode:“menu”,dt:“phrases”,cat:“すべて”,showRead:true,doShuffle:true,rf:“1”,rt:“77”,deck:[],idx:0,flip:false,known:[],quizQ:null,quizAns:null,sc:{c:0,t:0},qm:“ru2ja”,fd:“ru2ja”,rev:[],rate:0.5};
+
+function txt(s){return String(s).replace(/&/g,”&”).replace(/</g,”<”).replace(/>/g,”>”).replace(/”/g,”"”).replace(/’/g,”'”);}
+function shuffle(a){return a.slice().sort(function(){return Math.random()-0.5;});}
+function getRF(){return Math.max(1,Math.min(parseInt(S.rf)||1,77));}
+function getRT(){return Math.max(getRF(),Math.min(parseInt(S.rt)||77,77));}
+function getFiltered(){
+var rf=getRF(),rt=getRT();
+if(S.dt===“phrases”){var f=S.cat===“すべて”?phrases:phrases.filter(function(p){return p.cat===S.cat;});return f.filter(function(p){return p.id>=rf&&p.id<=rt;});}
+if(S.dt===“greetings”)return greetings;
+var pool=S.dt===“numbers”?numbers:vocab;
+return S.cat===“すべて”?pool:pool.filter(function(p){return p.cat===S.cat;});
+}
+function getPool(){return S.dt===“phrases”?phrases:S.dt===“greetings”?greetings:S.dt===“numbers”?numbers:vocab;}
+function spd(r){return r<=0.4?“超遅い”:r<=0.6?“遅い”:r<=0.9?“普通”:r<=1.2?“速い”:“最速”;}
+function pbar(pct){return “<div class='pbar'><div class='pfill' style='width:"+pct+"%'></div></div>”;}
+function spkHTML(sz){return “<button class='spk' data-action='spk' style='width:"+(sz+16)+"px;height:"+(sz+16)+"px;font-size:"+sz+"px'>🔊</button>”;}
+
+// Render screen to HTML string, then bind events
+function render(){
+var h=””;
+try{
+if(S.mode===“menu”)h=renderMenu();
+else if(S.mode===“flash”)h=renderFlash();
+else if(S.mode===“done”)h=renderDone();
+else if(S.mode===“quiz”)h=renderQuiz();
+else if(S.mode===“result”)h=renderResult();
+else if(S.mode===“review”)h=renderReview();
+}catch(e){
+h=”<p style='color:#f66;padding:20px'>エラー: “+txt(e.message)+”</p>”;
+}
+var app=document.getElementById(“app”);
+app.innerHTML=h;
+bindEvents();
+}
+
+function bindEvents(){}
+
+document.body.addEventListener(“click”,handleClick);
+document.body.addEventListener(“change”,handleChange);
+document.body.addEventListener(“input”,handleInput);
+
+function handleClick(e){
+var el=e.target;
+// Walk up to find data-action
+while(el&&el!==e.currentTarget){
+var a=el.getAttribute(“data-action”);
+if(a){doAction(a,el,e);return;}
+el=el.parentNode;
+}
+}
+
+function doAction(a,el,e){
+if(a===“spk”){
+// find current card’s ru text
+var card=S.deck[S.idx];
+if(card)speak(card.ru);
+return;
+}
+if(a===“spk-item”){speak(el.getAttribute(“data-ru”)||””);return;}
+if(a===“setDT”){S.dt=el.getAttribute(“data-val”);S.cat=“すべて”;render();return;}
+if(a===“setCat”){S.cat=el.getAttribute(“data-val”);render();return;}
+if(a===“setPreset”){S.rf=el.getAttribute(“data-from”);S.rt=el.getAttribute(“data-to”);render();return;}
+if(a===“toggleShuffle”){S.doShuffle=!S.doShuffle;render();return;}
+if(a===“toggleRead”){S.showRead=!S.showRead;render();return;}
+if(a===“startFlash”){startFlash(el.getAttribute(“data-dir”)||“ru2ja”);return;}
+if(a===“startQuiz”){startQuiz(el.getAttribute(“data-qm”)||“ru2ja”);return;}
+if(a===“goReview”){S.mode=“review”;render();return;}
+if(a===“goMenu”){S.mode=“menu”;render();return;}
+if(a===“flip”){S.flip=!S.flip;render();return;}
+if(a===“skip”){skipCard();return;}
+if(a===“known”){markKnown();return;}
+if(a===“answer”){answer(el.getAttribute(“data-id”)||””);return;}
+if(a===“redoFlash”){startFlash(S.fd);return;}
+}
+
+function handleChange(e){
+var el=e.target;
+var a=el.getAttribute(“data-action”);
+if(a===“setRF”){S.rf=el.value;render();}
+else if(a===“setRT”){S.rt=el.value;render();}
+}
+function handleInput(e){
+var el=e.target;
+var a=el.getAttribute(“data-action”);
+if(a===“setRate”){S.rate=parseFloat(el.value);
+var lbl=document.getElementById(“spd-lbl”);
+var val=document.getElementById(“spd-val”);
+if(lbl)lbl.textContent=spd(S.rate);
+if(val)val.textContent=”(”+S.rate+“x)”;
+}
+}
+
+function speak(t){
+if(!window.speechSynthesis)return;
+window.speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance(t);
+u.lang=“ru-RU”;u.rate=S.rate;
+window.speechSynthesis.speak(u);
+}
+
+function renderMenu(){
+var f=getFiltered();
+var cats=S.dt===“phrases”?CATS77:S.dt===“vocab”?CATSVOCAB:S.dt===“numbers”?CATSNUMS:null;
+var rf=getRF(),rt=getRT();
+var h=”<div class='hdr'><div class='flag'>🇷🇺</div><div class='title'>РУССКИЙ</div><p class='sub1'>ロシア語暗記トレーナー</p><p class='sub2'>対象: “+f.length+“項目</p></div>”;
+// Decks
+h+=”<div class='sec'><p class='lbl'>学習セット</p><div class='deck-row'>”;
+DECKS.forEach(function(d){h+=”<button class='dk"+(S.dt===d.key?" on":"")+"' data-action='setDT' data-val='"+d.key+"'><span class='ico'>”+d.icon+”</span><span>”+d.label+”</span></button>”;});
+h+=”</div></div>”;
+// Cats
+if(cats){h+=”<div class='sec'><p class='lbl'>カテゴリ</p><div class='cat-row'>”;cats.forEach(function(c){h+=”<button class='cb"+(S.cat===c?" on":"")+"' data-action='setCat' data-val='"+txt(c)+"'>”+txt(c)+”</button>”;});h+=”</div></div>”;}
+// Range
+if(S.dt===“phrases”){
+h+=”<div class='sec'><p class='lbl'>番号範囲</p><div class='cat-row'>”;
+PRESETS.forEach(function(p){var on=rf===p.from&&rt===p.to;h+=”<button class='cb"+(on?" on":"")+"' data-action='setPreset' data-from='"+p.from+"' data-to='"+p.to+"'>”+p.label+”</button>”;});
+h+=”</div><div class='range-wrap'><div class='rbox'><span>から</span><input class='ri' type='number' min='1' max='77' value='"+txt(S.rf)+"' data-action='setRF'></div>”;
+h+=”<span style='color:#444;font-size:18px;padding:0 4px'>—</span>”;
+h+=”<div class='rbox'><span>まで</span><input class='ri' type='number' min='1' max='77' value='"+txt(S.rt)+"' data-action='setRT'></div>”;
+h+=”<span class='rcount'>→ “+f.length+“問</span></div></div>”;
+}
+// Toggles
+h+=”<div style='display:flex;gap:16px;margin-top:18px'>”;
+h+=”<div class='tog-row'><p class='lbl'>シャッフル</p><button class='tog "+(S.doShuffle?"on":"off")+"' data-action='toggleShuffle'>”+(S.doShuffle?“ON”:“OFF”)+”</button></div>”;
+h+=”<div class='tog-row'><p class='lbl'>カタカナ</p><button class='tog "+(S.showRead?"on":"off")+"' data-action='toggleRead'>”+(S.showRead?“ON”:“OFF”)+”</button></div>”;
+h+=”</div>”;
+// Speed
+h+=”<div class='sec'><p class='lbl'>🔊 スピード：<span id='spd-lbl' style='color:#e63946;margin-left:4px'>”+spd(S.rate)+”</span><span id='spd-val' style='color:#555;margin-left:4px;font-size:10px'>(”+S.rate+“x)</span></p>”;
+h+=”<div class='slider-row'><span>遅</span><input type='range' class='slider' min='0.3' max='1.5' step='0.1' value='"+S.rate+"' data-action='setRate'><span>速</span></div></div>”;
+// Modes
+h+=”<div class='mode-grid'>”;
+h+=”<div class='panel'><div class='ptitle'><span class='ico'>🃏</span>フラッシュカード</div><div class='dir-row'><button class='db' style='background:#e63946;margin-right:6px' data-action='startFlash' data-dir='ru2ja'>ロ→日</button><button class='db' style='background:#c1121f' data-action='startFlash' data-dir='ja2ru'>日→ロ</button></div></div>”;
+h+=”<div class='panel'><div class='ptitle'><span class='ico'>🎯</span>クイズ</div><div class='dir-row'><button class='db' style='background:#2a9d8f;margin-right:6px' data-action='startQuiz' data-qm='ru2ja'>ロ→日</button><button class='db' style='background:#218477' data-action='startQuiz' data-qm='ja2ru'>日→ロ</button></div></div>”;
+h+=”<button class='list-btn' data-action='goReview'><span style='font-size:19px'>📋</span>一覧を見る</button>”;
+h+=”</div>”;
+h+=”<div class='prog-sec'><p class='lbl'>習得済み: <strong style='color:#e63946'>”+S.known.length+”</strong> / “+TOTAL+”</p>”+pbar(S.known.length/TOTAL*100)+”</div>”;
+return h;
+}
+
+function renderFlash(){
+var card=S.deck[S.idx];if(!card)return “”;
+var pct=(S.idx+1)/S.deck.length*100;
+var inner=””;
+if(!S.flip){
+if(S.fd===“ru2ja”){inner=”<p class='cnum'>#”+txt(String(card.id))+”</p><p class='cru'>”+txt(card.ru)+”</p>”+(S.showRead&&card.read?”<p class='cread'>”+txt(card.read)+”</p>”:””)+spkHTML(20)+”<p class='chint'>タップして日本語を確認</p>”;}
+else{inner=”<p class='cnum'>#”+txt(String(card.id))+”</p><p class='cja'>”+txt(card.ja)+”</p>”+spkHTML(20)+”<p class='chint'>タップしてロシア語を確認</p>”;}
+}else{
+if(S.fd===“ru2ja”){inner=”<p class='cja'>”+txt(card.ja)+”</p><p class='cru-sm'>”+txt(card.ru)+”</p>”+spkHTML(16);}
+else{inner=”<p class='cru'>”+txt(card.ru)+”</p>”+(S.showRead&&card.read?”<p class='cread'>”+txt(card.read)+”</p>”:””)+spkHTML(16);}
+}
+var h=”<div class='top-bar'><button class='back' data-action='goMenu'>← 戻る</button><span class='cnt'>”+(S.idx+1)+” / “+S.deck.length+”</span><span class='tag'>”+(S.fd===“ru2ja”?“ロ→日”:“日→ロ”)+”</span></div>”;
+h+=pbar(pct);
+h+=”<div class='card"+(S.flip?" fl":"")+"' data-action='flip'>”+inner+”</div>”;
+if(S.flip){h+=”<div class='btn-row'><button class='br bRed' data-action='skip'>もう一度 🔄</button><button class='br bGrn' data-action='known'>覚えた ✓</button></div>”;}
+else{h+=”<button class='bSkip' data-action='skip'>スキップ →</button>”;}
+return h;
+}
+
+function renderDone(){
+return “<div class='res'><p class='remo'>🎉</p><h2 class='rtitle'>完了！</h2><p style='color:#aaa'>習得済み: “+S.known.length+” / “+TOTAL+”</p><button class='wbtn bGrn' data-action='goMenu' style='margin-top:10px'>メニューへ</button><button class='wbtn bRed' data-action='redoFlash' style='margin-top:8px'>もう一度</button></div>”;
+}
+
+function renderQuiz(){
+if(!S.quizQ)return “”;
+var q=S.quizQ,correct=q.correct;
+var pct=S.idx/S.deck.length*100;
+var h=”<div class='top-bar'><button class='back' data-action='goMenu'>← 戻る</button><span class='cnt'>”+(S.idx+1)+” / “+S.deck.length+”</span><span class='stag'>✓ “+S.sc.c+”</span></div>”;
+h+=pbar(pct);
+h+=”<div class='qcard'><p class='qlbl'>”+(S.qm===“ru2ja”?“日本語は？”:“ロシア語は？”)+”</p>”;
+h+=”<p class='qq'>”+txt(S.qm===“ru2ja”?correct.ru:correct.ja)+”</p>”;
+if(S.qm===“ru2ja”&&S.showRead&&correct.read)h+=”<p class='cread'>”+txt(correct.read)+”</p>”;
+if(S.qm===“ru2ja”)h+=spkHTML(16);
+h+=”</div><div class='cgrid'>”;
+q.choices.forEach(function(c){
+var cls=“ch”;
+if(S.quizAns!==null){if(String(c.id)===String(correct.id))cls+=” ok”;else if(String(c.id)===String(S.quizAns))cls+=” ng”;}
+h+=”<button class='"+cls+"' data-action='answer' data-id='"+txt(String(c.id))+"'>”+txt(S.qm===“ru2ja”?c.ja:c.ru)+”</button>”;
+});
+h+=”</div>”;
+return h;
+}
+
+function renderResult(){
+var pct=S.sc.t>0?Math.round(S.sc.c/S.sc.t*100):0;
+var em=S.sc.c===S.sc.t?“🏆”:S.sc.c>=S.sc.t*0.7?“👏”:“💪”;
+var h=”<div class='res'><p class='remo'>”+em+”</p><h2 class='rtitle'>結果</h2><p class='rscore'>”+S.sc.c+”<span style='font-size:24px'> / “+S.sc.t+”</span></p><p class='rpct'>”+pct+”%</p>”;
+if(S.rev.length>0){h+=”<div class='rvbox'><p class='rvtitle'>要復習 (”+S.rev.length+”)</p>”;S.rev.forEach(function(p){h+=”<div class='rvi'><p>”+txt(p.ru)+”</p><p>”+txt(p.ja)+”</p></div>”;});h+=”</div>”;}
+h+=”<button class='wbtn bGrn' data-action='goMenu' style='margin-top:10px'>メニューへ</button></div>”;
+return h;
+}
+
+function renderReview(){
+var f=getFiltered();
+var dt=DECKS.filter(function(d){return d.key===S.dt;})[0];
+var h=”<div class='top-bar'><button class='back' data-action='goMenu'>← 戻る</button><span class='cnt'>”+(dt?dt.label:””)+“一覧</span></div><div class='llist'>”;
+f.forEach(function(p){
+h+=”<div class='li'><div class='lih'><span class='licat'>”+txt(p.cat||””)+”</span><div style='display:flex;align-items:center;gap:6px'><button class='spk' data-action='spk-item' data-ru='"+txt(p.ru)+"' style='width:29px;height:29px;font-size:13px'>🔊</button><span class='liid'>#”+txt(String(p.id))+”</span></div></div>”;
+h+=”<p class='liru'>”+txt(p.ru)+”</p>”;
+if(S.showRead&&p.read)h+=”<p class='liread'>”+txt(p.read)+”</p>”;
+h+=”<p class='lija'>”+txt(p.ja)+”</p></div>”;
+});
+h+=”</div>”;
+return h;
+}
+
+function startFlash(dir){S.fd=dir;S.deck=S.doShuffle?shuffle(getFiltered()):getFiltered().slice();S.idx=0;S.flip=false;S.mode=“flash”;render();}
+function startQuiz(qm){
+S.qm=qm;S.deck=S.doShuffle?shuffle(getFiltered()):getFiltered().slice();
+S.idx=0;S.sc={c:0,t:0};S.rev=[];S.quizAns=null;
+makeQ(0);S.mode=“quiz”;render();
+}
+function makeQ(i){
+var pool=getPool();
+if(i>=S.deck.length){S.mode=“result”;render();return;}
+var correct=S.deck[i];
+var others=shuffle(pool.filter(function(p){return String(p.id)!==String(correct.id);})).slice(0,3);
+S.quizQ={correct:correct,choices:shuffle([correct].concat(others))};
+S.quizAns=null;
+}
+function answer(idStr){
+if(S.quizAns!==null)return;
+var q=S.quizQ,correct=q.correct;
+var chosen=null;
+q.choices.forEach(function(c){if(String(c.id)===idStr)chosen=c;});
+if(!chosen)return;
+S.quizAns=String(chosen.id);
+var ok=String(chosen.id)===String(correct.id);
+S.sc.c+=ok?1:0;S.sc.t++;
+if(!ok)S.rev.push(correct);
+render();
+var ci=S.idx,cd=S.deck;
+setTimeout(function(){S.idx=ci+1;makeQ(S.idx);render();},1200);
+}
+function skipCard(){S.flip=false;if(S.idx+1>=S.deck.length){S.mode=“done”;render();return;}S.idx++;render();}
+function markKnown(){var id=S.deck[S.idx].id;if(S.known.indexOf(id)<0)S.known.push(id);skipCard();}
+
+render();
+</script>
+
+</body>
+</html>
